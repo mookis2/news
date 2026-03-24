@@ -27,4 +27,15 @@ class StoreNewsRequest extends FormRequest
             'content' => 'required|string',
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'title.required' => 'Pavadinimas yra privalomas.',
+            'title.string' => 'Pavadinimas turi būti tekstas.',
+            'title.max' => 'Pavadinimas negali būti ilgesnis nei 255 simboliai.',
+            'content.required' => 'Turinys yra privalomas.',
+            'content.string' => 'Turinys turi būti tekstas.',
+        ];
+    }
 }

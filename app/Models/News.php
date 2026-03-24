@@ -10,5 +10,5 @@ class News extends Model
 {
     use HasFactory, SoftDeletes; 
 
-    protected $fillable = ['title', 'content', 'slug'];
+    protected $fillable = ['title', 'content'];
 }
