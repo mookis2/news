@@ -37,9 +37,12 @@
     </script>
 @endif
 
-        <div class="flex justify-between items-center mb-8">
-            <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">📰 Naujienų sąrašas</h1>
-            <a href="{{ route('news.create') }}" class="bg-blue-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-blue-700 shadow-md transition-all active:scale-95 text-sm">
+        <div class="flex items-center space-x-3">
+            <a href="{{ route('news.trashed') }}" class="bg-gray-200 text-gray-700 px-4 py-2.5 rounded-lg font-semibold hover:bg-gray-300 transition text-sm">
+                🗑️ Šiukšliadėžė
+            </a>
+            
+            <a href="{{ route('news.create') }}" class="bg-blue-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-blue-700 shadow-md transition text-sm">
                 + Pridėti naujieną
             </a>
         </div>

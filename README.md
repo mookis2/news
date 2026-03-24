@@ -1,37 +1,67 @@
 # 📰 Laravel News CRUD
 
-Tai paprasta naujienų valdymo sistema, sukurta naudojant **Laravel 11**. Projektas atliktas laikantis švarios kodo struktūros ir Laravel standartų.
+Tai pilnavertė naujienų valdymo sistema, sukurta naudojant **Laravel 11**. Projektas demonstruoja švarią architektūrą, REST API principus ir modernius Laravel sprendimus.
 
-## 🚀 Funkcionalumas
-- ✅ Naujienų sąrašas su puslapiavimu (Pagination).
-- ✅ Naujienų kūrimas ir redagavimas su pilna validacija.
-- ✅ Saugus ištrynimas (Soft Deletes).
-- ✅ Automatinis bandomųjų duomenų generavimas (Seeding).
-- ✅ Modernus UI su Tailwind CSS ir interaktyviais pranešimais.
+## ✨ Funkcionalumas
+- **Pilnas CRUD:** Naujienų kūrimas, skaitymas, redagavimas ir trynimas.
+- **Soft Deletes:** Saugus trynimas su galimybe atstatyti įrašus iš šiukšliadėžės.
+- **Hibridinis Kontroleris:** Tas pats kodas aptarnauja ir Web (Blade), ir API (JSON) užklausas.
+- **Validacija:** Duomenų tikrinimas iškeltas į dedikuotas `FormRequest` klases.
+- **Pagination:** Efektyvus sąrašo atvaizdavimas naudojant puslapiavimą.
+- **UI/UX:** Modernus dizainas su **Tailwind CSS** ir interaktyviais pranešimais.
 
-## 🛠 Techninės specifikacijos
-- **Framework:** Laravel 11
-- **Duomenų bazė:** SQLite (numatytoji) / MySQL
-- **Validacija:** Iškelta į `FormRequest` klases.
-- **Frontend:** Blade + Tailwind CSS (CDN).
+## 🛠 Techninė stekas
+- **Framework:** Laravel 11 (PHP 8.2+)
+- **Frontend:** Blade Templates + Tailwind CSS
+- **Database:** SQLite (numatytoji greitam testavimui)
+- **API:** RESTful API endpointai
 
 ---
 
 ## 💻 Diegimo instrukcija
 
-Sekite šias komandas terminale, kad paleistumėte projektą savo aplinkoje:
+Sekite šiuos žingsnius, kad paleistumėte projektą savo aplinkoje:
 
-### 1. Projekto klonavimas ir priklausomybių diegimas
+### 1. Paruošimas
 ```bash
 # Įdiekite PHP priklausomybes
-# 1. Įdiekite PHP priklausomybes
 composer install
 
-# 2. Sukurkite SQLite duomenų bazę (jei naudojate sqlite)
+# Sukurkite aplinkos failą
+cp .env.example .env
+
+# Sukurkite SQLite duomenų bazę
 touch database/database.sqlite
 
-# 3. Paruoškite lenteles ir bandomuosius duomenis
+# Sugeneruokite aplikacijos raktą
+php artisan key:generate
+
+
+# Paruoškite lenteles ir bandomuosius duomenis (Seeding)
 php artisan migrate:fresh --seed
 
-# 4. Paleiskite serverį
+# Aktyvuokite API maršrutus (jei dar nepadaryta)
+php artisan install:api
+
+# Paleiskite serverį
 php artisan serve
+
+Veiksmas,Metodas,URL (Endpoint),Aprašymas
+Sąrašas,GET,/api/news,Grąžina visas naujienas (su puslapiavimu).
+Sukurti,POST,/api/news,Sukuria naują įrašą. Reikalingi title ir content.
+Rodyti,GET,/api/news/{id},Grąžina vienos konkrečios naujienos duomenis.
+Atnaujinti,PUT/PATCH,/api/news/{id},Atnaujina esamos naujienos duomenis.
+Ištrinti,DELETE,/api/news/{id},Perkelia naujieną į šiukšliadėžę (Soft Delete).
+
+
+curl -H "Accept: application/json" http://127.0.0.1:8000/api/news
+
+curl -X POST -H "Content-Type: application/json" -H "Accept: application/json" \
+-d '{"title":"Naujiena per API", "content":"Šis turinys sukurtas naudojant cURL"}' \
+http://127.0.0.1:8000/api/news
+
+curl -X PUT -H "Content-Type: application/json" -H "Accept: application/json" \
+-d '{"title":"Atnaujintas pavadinimas", "content":"Atnaujintas API turinis"}' \
+http://127.0.0.1:8000/api/news/1
+
+curl -X DELETE -H "Accept: application/json" http://127.0.0.1:8000/api/news/1
