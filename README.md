@@ -33,15 +33,9 @@ cp .env.example .env
 # Sukurkite SQLite duomenų bazę
 touch database/database.sqlite
 
-# Sugeneruokite aplikacijos raktą
-php artisan key:generate
-
 
 # Paruoškite lenteles ir bandomuosius duomenis (Seeding)
 php artisan migrate:fresh --seed
-
-# Aktyvuokite API maršrutus (jei dar nepadaryta)
-php artisan install:api
 
 # Paleiskite serverį
 php artisan serve
