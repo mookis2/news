@@ -1,7 +1,12 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\NewsController;
+use Illuminate\Support\Facades\Route;
 
-// Šis maršrutas automatiškai gaus /api/ prefiksą
-Route::apiResource('news', NewsController::class);
+Route::apiResource('news', NewsController::class)->names([
+    'index'   => 'api.news.index',
+    'store'   => 'api.news.store',
+    'show'    => 'api.news.show',
+    'update'  => 'api.news.update',
+    'destroy' => 'api.news.destroy',
+]);
